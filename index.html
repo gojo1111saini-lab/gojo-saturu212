@@ -1,47 +1,73 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<style>
-	</style>
-	<title></title>
-	<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <style>
+        .gallery-container {
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid #000;
+}
+
+#galleryImage {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transition: transform 0.5s ease;
+}
+
+    </style>
+   
+    <title></title>
 </head>
 <body>
-	<div style="w3-container">
-		<ul class="w3-ul w3- w3-border">
-			<li>ccc</li>
-			<li>basic</li>
-			<li>language</li>
-		</ul>
-	</body>
-	</div>
-<table class="w3-table w3-border w3-aqua w3-striped">
-	<tr>
-		<th>Name</th>
-		<th>Course</th>
-		<th>Fee</th>
-	</tr>
-	<tr>
-		<th>janu</th>
-		<th>'o'level</th>
-		<th>16000</th>
-	</tr>
-	<tr>
-		<th>Manu</th>
-		<th>Dcaa</th>
-		<th>12000</th>
-	</tr>
-	<tr>
-		<th>raj</th>
-		<th>'o'level</th>
-		<th>5000</th>
-	</tr>
-	<tr>
-		<th>Anshu</th>
-		<th>'A'level</th>
-		<th>16000</th>
-	</tr>
-</table>
-<a 
+
+<div class="gallery-container">
+    <img id="galleryImage" src="a.jfif" alt="Image">
+</div>
+
+<div class="buttons">
+    <button onclick="backImage()">Back</button>
+    <button onclick="nextImage()">Go</button>
+</div>
+
+
+<script>
+let images = ["a.jfif", "b.jfif", "c.jfif",  "e.webp"];
+let index = 0;
+
+// GO button → image slide from right side
+function nextImage() {
+    const img = document.getElementById("galleryImage");
+
+    img.style.transform = "translateX(100%)";
+
+    setTimeout(() => {
+        index = (index + 1) % images.length;
+        img.src = images[index];
+        img.style.transform = "translateX(0)";
+    }, 300);
+}
+
+// BACK button → image slide from left side
+function backImage() {
+    const img = document.getElementById("galleryImage");
+
+    img.style.transform = "translateX(-100%)";
+
+    setTimeout(() => {
+        index = (index - 1 + images.length) % images.length;
+        img.src = images[index];
+        img.style.transform = "translateX(0)";
+    }, 300);
+}
+
+// ⚡ Auto-slide every 3 seconds
+setInterval(() => {
+    nextImage();
+}, 3000);
+</script>
+
 </body>
 </html>
